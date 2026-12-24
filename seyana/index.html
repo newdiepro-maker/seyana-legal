@@ -54,6 +54,8 @@
 .appli dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:15.5px}
 .appli dt{color:var(--encre3)}
 .appli dd{margin:0}
+.seyana .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:12px;background:#fff;color:#2a1d6e;font-weight:700;text-decoration:none;font-size:16.5px;justify-self:start}
+.seyana .sous{font-size:14px;color:#cfc7ff}
 .source{font-size:14px;color:var(--encre3);margin:10px 0 0}
 .honnete p{margin:0 0 10px;color:var(--encre2)}
 .honnete p:last-child{margin:0;color:var(--encre);font-weight:700}
@@ -101,10 +103,8 @@
   <aside class="seyana">
     <div class="l"><img src="../assets/seyana-icone.png" alt="" width="52" height="52"><h2>Essaie Seyana 7 jours</h2></div>
     <p>Ce soir, écris-lui ta semaine en vrac : tout sera rangé en 30 secondes.</p>
-    <div class="stores">
-      <a href="https://apps.apple.com/fr/app/id6830648835" data-ev="site_clic_appstore" rel="noopener">App Store</a>
-      <a href="https://play.google.com/store/apps/details?id=fr.cgdapplication.seyana&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dpresentation" data-ev="site_clic_play" rel="noopener">Google Play</a>
-    </div>
+    <a class="go magasin" href="../app/?c=presentation" rel="noopener">Essayer Seyana 7 jours</a>
+    <span class="sous">Gratuit pendant 7 jours, sur iPhone et Android. Sans engagement.</span>
   </aside>
 
   <section class="faq" aria-labelledby="t-faq">
@@ -124,7 +124,9 @@
 (function(){
   var SB = 'https://tgfmqneagykbdyczqnpo.supabase.co', KEY = 'sb_publishable_HDzouNU4pedFqgHc4j3v0Q_2TNoCS6N';
   function track(ev){ try{ fetch(SB + '/rest/v1/rpc/track_event', {method:'POST', headers:{'apikey':KEY,'Content-Type':'application/json'}, body:JSON.stringify({p_event:ev, p_platform:'web'}), keepalive:true}).catch(function(){}); }catch(e){} }
-  document.querySelectorAll('[data-ev]').forEach(function(a){ a.addEventListener('click', function(){ track(a.dataset.ev); }); });
+  var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document), and = /Android/.test(ua);
+  var href = ios ? 'https://apps.apple.com/fr/app/id6830648835' : and ? 'https://play.google.com/store/apps/details?id=fr.cgdapplication.seyana&referrer=' + encodeURIComponent('utm_source=site&utm_campaign=presentation') : '../app/?c=presentation';
+  document.querySelectorAll('.magasin').forEach(function(a){ a.href = href; a.addEventListener('click', function(){ track(and ? 'site_clic_play' : 'site_clic_appstore'); }); });
   track('page_alt_vu');
 })();
 </script>

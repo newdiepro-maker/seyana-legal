@@ -74,6 +74,11 @@
 .pese li b{display:block;font-size:18px;margin-bottom:4px}
 .pese li span{color:var(--encre2);font-size:16px}
 .pese li em{font-style:normal;font-weight:700;color:var(--encre)}
+.pese li .sy{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px solid var(--ligne2);font-size:15px;color:var(--encre2)}
+.pese li .sy img{width:22px;height:22px;border-radius:6px;flex:none;margin-top:1px}
+.pese li .sy b{display:inline;font-size:15px;color:#3b2a9e;margin:0}
+.seyana .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:12px;background:#fff;color:#2a1d6e;font-weight:700;text-decoration:none;font-size:16.5px;justify-self:start}
+.seyana .sous{font-size:14px;color:#cfc7ff}
 .boutons{display:grid;gap:10px;margin-top:22px}
 .mention{font-size:14px;color:var(--encre3);margin-top:18px}
 </style>
@@ -140,19 +145,18 @@
       <ul id="pese"></ul>
     </div>
 
+    <aside class="seyana">
+      <div class="l"><img src="../assets/seyana-icone.png" alt="" width="52" height="52"><h2 id="syTitre">Seyana peut porter ça à ta place</h2></div>
+      <p>Écris-lui tout en vrac, comme ça te vient : « dentiste jeudi 17h, plus de lait, anniversaire de maman samedi ». Elle range ton agenda, tes courses et tes rappels, et te signale ce que tu allais oublier.</p>
+      <a class="go magasin" href="../app/?c=test" rel="noopener">Essayer Seyana 7 jours</a>
+      <span class="sous">Gratuit pendant 7 jours, sur iPhone et Android. Sans engagement.</span>
+    </aside>
+
     <div class="boutons">
       <button class="btn plein large" type="button" id="story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg>Partager mon score en story</button>
       <button class="btn large" type="button" id="refaire">Refaire le test</button>
     </div>
 
-    <aside class="seyana">
-      <div class="l"><img src="../assets/seyana-icone.png" alt="" width="52" height="52"><h2>Et si quelqu'un s'en souvenait à ta place&nbsp;?</h2></div>
-      <p>Écris tout en vrac à Seyana : « dentiste jeudi 17h, plus de lait, anniversaire de maman samedi ». Elle range ton agenda, tes courses et tes rappels, et te signale ce que tu allais oublier. 7 jours offerts.</p>
-      <div class="stores">
-        <a href="https://apps.apple.com/fr/app/id6830648835" data-ev="site_clic_appstore" rel="noopener">App Store</a>
-        <a href="https://play.google.com/store/apps/details?id=fr.cgdapplication.seyana&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dtest" data-ev="site_clic_play" rel="noopener">Google Play</a>
-      </div>
-    </aside>
     <p class="mention">Ce test n'est pas un diagnostic médical. Si la fatigue déborde sur ta santé ou ton sommeil, parles-en à ton médecin.</p>
   </section>
 </main>
@@ -174,16 +178,16 @@
 
   // [phrase, ce qui pèse (titre court), une idée concrète]
   var Q = [
-    ['C’est moi qui pense aux rendez-vous de toute la famille.', 'Les rendez-vous de tout le monde', 'Mets-les tous au même endroit, avec un rappel la veille : ta tête n’a plus à les porter.'],
-    ['Je remarque ce qui manque à la maison et je fais la liste de courses.', 'Les courses', 'Une liste partagée : chacun ajoute ce qu’il vient de finir, sans passer par toi.'],
-    ['Le soir, dans mon lit, je repense à tout ce que je n’ai pas fait.', 'Le cerveau qui tourne le soir', 'Vide ta tête par écrit avant de dormir, en 2 minutes : ce qui est noté n’a plus besoin d’être retenu.'],
-    ['Si je ne m’en occupe pas, personne d’autre ne le fera.', 'Tout repose sur toi', 'Confie un domaine entier (les cadeaux, la cantine), y compris le fait d’y penser, et pas seulement de le faire.'],
-    ['Je pense aux anniversaires, aux cadeaux et aux mots pour l’école.', 'Les anniversaires et l’école', 'Note les anniversaires une fois pour toutes, avec un rappel une semaine avant pour le cadeau.'],
-    ['Les papiers (CAF, impôts, mutuelle, inscriptions) passent par moi.', 'Les papiers', 'Liste tes papiers avec leur date d’expiration et un rappel deux mois avant : plus de course de dernière minute.'],
-    ['C’est moi qui décide de ce qu’on mange cette semaine.', 'Les repas', 'Prévois 3 repas, pas 7 : les autres soirs, on improvise sans culpabiliser.'],
-    ['Je dois rappeler aux autres ce qu’ils ont à faire.', 'Rappeler aux autres', 'Rends les tâches visibles pour tous : une liste partagée parle à ta place.'],
-    ['J’ai l’impression d’avoir quinze onglets ouverts dans la tête.', 'Les quinze onglets ouverts', 'Écris tout ce qui traîne, puis garde seulement 3 priorités pour demain.'],
-    ['Je n’ai presque plus de temps rien que pour moi.', 'Le temps pour toi', 'Bloque un créneau à toi dans l’agenda, comme un rendez-vous qu’on n’annule pas.']
+    ['C’est moi qui pense aux rendez-vous de toute la famille.', 'Les rendez-vous de tout le monde', 'Mets-les tous au même endroit, avec un rappel la veille : ta tête n’a plus à les porter.', 'tu écris « dentiste jeudi 17h », c’est dans l’agenda avec un rappel la veille.'],
+    ['Je remarque ce qui manque à la maison et je fais la liste de courses.', 'Les courses', 'Une liste partagée : chacun ajoute ce qu’il vient de finir, sans passer par toi.', 'une liste de courses que tu envoies en un geste à celui ou celle qui fait les courses.'],
+    ['Le soir, dans mon lit, je repense à tout ce que je n’ai pas fait.', 'Le cerveau qui tourne le soir', 'Vide ta tête par écrit avant de dormir, en 2 minutes : ce qui est noté n’a plus besoin d’être retenu.', 'tu lui écris tout en vrac avant de dormir, elle range l’agenda, les courses et les rappels.'],
+    ['Si je ne m’en occupe pas, personne d’autre ne le fera.', 'Tout repose sur toi', 'Confie un domaine entier (les cadeaux, la cantine), y compris le fait d’y penser, et pas seulement de le faire.', 'tu partages une liste ou le planning en un geste, sans avoir à tout redire.'],
+    ['Je pense aux anniversaires, aux cadeaux et aux mots pour l’école.', 'Les anniversaires et l’école', 'Note les anniversaires une fois pour toutes, avec un rappel une semaine avant pour le cadeau.', 'chaque anniversaire revient tout seul chaque année, avec un rappel avant pour le cadeau.'],
+    ['Les papiers (CAF, impôts, mutuelle, inscriptions) passent par moi.', 'Les papiers', 'Liste tes papiers avec leur date d’expiration et un rappel deux mois avant : plus de course de dernière minute.', 'tes papiers et leurs échéances au même endroit, avec une alerte avant qu’ils expirent.'],
+    ['C’est moi qui décide de ce qu’on mange cette semaine.', 'Les repas', 'Prévois 3 repas, pas 7 : les autres soirs, on improvise sans culpabiliser.', 'le planning repas et la liste de courses au même endroit.'],
+    ['Je dois rappeler aux autres ce qu’ils ont à faire.', 'Rappeler aux autres', 'Rends les tâches visibles pour tous : une liste partagée parle à ta place.', 'tu envoies la liste ou le planning en un geste : il parle à ta place.'],
+    ['J’ai l’impression d’avoir quinze onglets ouverts dans la tête.', 'Les quinze onglets ouverts', 'Écris tout ce qui traîne, puis garde seulement 3 priorités pour demain.', 'tu lui écris tout d’un coup, elle trie et te montre ce qu’elle a compris avant de l’ajouter.'],
+    ['Je n’ai presque plus de temps rien que pour moi.', 'Le temps pour toi', 'Bloque un créneau à toi dans l’agenda, comme un rendez-vous qu’on n’annule pas.', 'un espace « Prendre soin de moi » : humeur, sommeil et une pause adaptée à ta journée.']
   ];
   var R = ['Jamais', 'Parfois', 'Souvent', 'Tout le temps'];
   var rep = [], i = 0, bloque = false;
@@ -226,7 +230,8 @@
     var peu = !ordre.length;
     if(peu) ordre = rep.map(function(v, k){ return [v, k]; }).sort(function(a, b){ return b[0] - a[0] || a[1] - b[1]; }).slice(0, 2);
     document.querySelector('.pese .aide').textContent = peu ? 'Rien ne pèse vraiment : voici les deux points à surveiller.' : 'D’après tes réponses « Souvent » et « Tout le temps ».';
-    $('pese').innerHTML = ordre.map(function(x){ return '<li><b>' + Q[x[1]][1] + '</b><span><em>Une idée :</em> ' + Q[x[1]][2] + '</span></li>'; }).join('');
+    $('pese').innerHTML = ordre.map(function(x){ return '<li><b>' + Q[x[1]][1] + '</b><span><em>Une idée :</em> ' + Q[x[1]][2] + '</span><span class="sy"><img src="../assets/seyana-icone.png" alt="" width="22" height="22"><span><b>Dans Seyana :</b> ' + Q[x[1]][3] + '</span></span></li>'; }).join('');
+    $('syTitre').textContent = (peu ? 'Ces points-là, ' : (ordre.length > 1 ? 'Ces ' + ordre.length + ' points, ' : 'Ce point, ')) + 'Seyana peut ' + (ordre.length > 1 ? 'les' : 'le') + ' porter à ta place';
     voir('resultat');
     var el = $('score'), k = 0, pas = Math.max(1, Math.round(score / 40));
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = score; } else { var tic = setInterval(function(){ k = Math.min(score, k + pas); el.textContent = k; if(k >= score) clearInterval(tic); }, 25); }
@@ -268,7 +273,11 @@
       toast('Image enregistrée : ajoute-la à ta story');
     });
   });
-  document.querySelectorAll('[data-ev]').forEach(function(a){ a.addEventListener('click', function(){ track(a.dataset.ev); }); });
+  (function(){
+    var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document), and = /Android/.test(ua);
+    var href = ios ? 'https://apps.apple.com/fr/app/id6830648835' : and ? 'https://play.google.com/store/apps/details?id=fr.cgdapplication.seyana&referrer=' + encodeURIComponent('utm_source=site&utm_campaign=test_' + src) : '../app/?c=test';
+    document.querySelectorAll('.magasin').forEach(function(a){ a.href = href; a.addEventListener('click', function(){ track(and ? 'site_clic_play' : 'site_clic_appstore'); }); });
+  })();
   track('outil_test_vu');
 })();
 </script>
