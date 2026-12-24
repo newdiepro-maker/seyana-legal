@@ -79,6 +79,10 @@
 .pese li .sy b{display:inline;font-size:15px;color:#3b2a9e;margin:0}
 .seyana .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:12px;background:#fff;color:#2a1d6e;font-weight:700;text-decoration:none;font-size:16.5px;justify-self:start}
 .seyana .sous{font-size:14px;color:#cfc7ff}
+.sy-liste{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sy-liste li{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:15.5px;color:#efeaff;line-height:1.4}
+.sy-liste li b{color:#fff}
+.partage-tot{margin-top:14px}
 .boutons{display:grid;gap:10px;margin-top:22px}
 .mention{font-size:14px;color:var(--encre3);margin-top:18px}
 </style>
@@ -138,6 +142,7 @@
         <div class="noms"><span><b>Sous contrôle</b>0 à 34</span><span><b>Lourde</b>35 à 64</span><span><b>Très lourde</b>65 à 100</span></div>
       </div>
     </div>
+    <button class="btn plein large partage-tot" type="button" id="story2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg>Partager mon score en story</button>
 
     <div class="pese">
       <h2>Ce qui pèse le plus chez toi</h2>
@@ -147,13 +152,14 @@
 
     <aside class="seyana">
       <div class="l"><img src="../assets/seyana-icone.png" alt="" width="52" height="52"><h2 id="syTitre">Seyana peut porter ça à ta place</h2></div>
-      <p>Écris-lui tout en vrac, comme ça te vient : « dentiste jeudi 17h, plus de lait, anniversaire de maman samedi ». Elle range ton agenda, tes courses et tes rappels, et te signale ce que tu allais oublier.</p>
+      <ul class="sy-liste" id="syListe"></ul>
+      <p>Tu lui écris tout en vrac, comme ça te vient. Elle range, et te signale ce que tu allais oublier.</p>
       <a class="go magasin" href="../app/?c=test" rel="noopener">Essayer Seyana 7 jours</a>
       <span class="sous">Gratuit pendant 7 jours, sur iPhone et Android. Sans engagement.</span>
     </aside>
 
-    <div class="boutons">
-      <button class="btn plein large" type="button" id="story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg>Partager mon score en story</button>
+    <div class="boutons" style="margin-top:28px">
+      <button class="btn plein large" type="button" id="story" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg>Partager mon score en story</button>
       <button class="btn large" type="button" id="refaire">Refaire le test</button>
     </div>
 
@@ -230,7 +236,8 @@
     var peu = !ordre.length;
     if(peu) ordre = rep.map(function(v, k){ return [v, k]; }).sort(function(a, b){ return b[0] - a[0] || a[1] - b[1]; }).slice(0, 2);
     document.querySelector('.pese .aide').textContent = peu ? 'Rien ne pèse vraiment : voici les deux points à surveiller.' : 'D’après tes réponses « Souvent » et « Tout le temps ».';
-    $('pese').innerHTML = ordre.map(function(x){ return '<li><b>' + Q[x[1]][1] + '</b><span><em>Une idée :</em> ' + Q[x[1]][2] + '</span><span class="sy"><img src="../assets/seyana-icone.png" alt="" width="22" height="22"><span><b>Dans Seyana :</b> ' + Q[x[1]][3] + '</span></span></li>'; }).join('');
+    $('pese').innerHTML = ordre.map(function(x){ return '<li><b>' + Q[x[1]][1] + '</b><span><em>Une idée :</em> ' + Q[x[1]][2] + '</span></li>'; }).join('');
+    $('syListe').innerHTML = ordre.map(function(x){ return '<li><b>' + Q[x[1]][1] + ' :</b> ' + Q[x[1]][3] + '</li>'; }).join('');
     $('syTitre').textContent = (peu ? 'Ces points-là, ' : (ordre.length > 1 ? 'Ces ' + ordre.length + ' points, ' : 'Ce point, ')) + 'Seyana peut ' + (ordre.length > 1 ? 'les' : 'le') + ' porter à ta place';
     voir('resultat');
     var el = $('score'), k = 0, pas = Math.max(1, Math.round(score / 40));
@@ -264,6 +271,7 @@
     x.fillStyle = '#4a5470'; x.font = '400 40px ' + F; x.fillText('Test gratuit de Seyana, 1 minute', 540, 1710);
     c.toBlob(cb, 'image/png');
   }
+  $('story2').addEventListener('click', function(){ $('story').click(); });
   $('story').addEventListener('click', function(){
     track('outil_test_partage');
     image(function(blob){

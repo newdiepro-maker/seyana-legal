@@ -558,7 +558,7 @@ dialog.feuille::backdrop{background:rgba(21,29,51,.45)}
     $('legende').innerHTML = '<li><i class="ia"></i>Chez ' + esc(n[0]) + '</li><li><i class="ib"></i>Chez ' + esc(n[1]) + '</li><li><i class="iv"></i>Vacances scolaires</li><li><u>12</u>&nbsp;Jour férié</li>';
     var auj = D(iso(Date.now())), dep = Math.max(auj, DEB), x = dep, w0 = qui(x);
     while(x <= FIN && qui(x) === w0) x += DAY;
-    $('prochain').innerHTML = x <= FIN ? (dep === DEB ? 'Premier changement de 2027 : ' : 'Prochain changement : ') + '<b>' + long(x) + ' à ' + cfg.h + ' h</b>, les enfants vont chez <b>' + esc(n[qui(x) - 1]) + '</b>.<br><button type="button" class="suite" data-feuille="prochain">Me le rappeler la veille</button>' : '';
+    $('prochain').innerHTML = x <= FIN ? (dep === DEB ? 'Premier changement de 2027 : ' : 'Prochain changement : ') + '<b>' + long(x) + ' à ' + cfg.h + ' h</b>, les enfants vont chez <b>' + esc(n[qui(x) - 1]) + '</b>.' : '';
     $('impr').textContent = 'Garde 2027 : ' + n[0] + ' et ' + n[1] + ', ' + lab + ', zone ' + cfg.z + '. Souligné : jour férié. Barre verte : vacances scolaires. Calendrier gratuit de Seyana : newdiepro-maker.github.io/seyana-legal/calendrier-garde-alternee-2027';
     if(vue === 'mois') dessinerMois(); else dessinerAnnee();
   }
